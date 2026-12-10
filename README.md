@@ -1,5 +1,11 @@
 # Signalpost company intelligence agent
 
+## Review the project
+
+**Audit where a lead attribute comes from.** Review the recorded QA and improvement evidence first. For a live run, start with the smoke input and inspect why an organization attribute was verified or left unconfirmed.
+
+[QA report](QA_TEST_REPORT.md) · [Improvement replay](IMPROVEMENT_REPLAY_REPORT.md) · [Source policy](#evidence-and-source-policy)
+
 This is a runnable, evidence-first baseline for researching Norwegian companies by organisation number. It anchors each profile in the Brønnøysund Register Centre (BRREG), records source snapshots and retrieval times, and returns one JSONL envelope per input. A failed or blocked source is reported explicitly; the agent never turns missing data into zero.
 
 The BRREG profile now includes the register's declared `aktivitet` text when present, separately from its industry classification. The summary identifies it as a registry-recorded declaration and links it to the same official source snapshot. This addition was prompted by a review of [Karthik's MIT-licensed reference implementation](https://github.com/JatothKarthikKumar/signalpost-company-research-agent); no source code was copied. Its old NAV `public-feed` lookup is not used: NAV says that API was retired in 2025 and its replacement requires employer filtering on the consumer side. See [NAV's feed documentation](https://navikt.github.io/pam-stilling-feed/).
